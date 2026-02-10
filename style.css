@@ -1,4 +1,4 @@
-/* Reset and Base Styles */
+/* Reset and Base */
 * {
     margin: 0;
     padding: 0;
@@ -31,14 +31,62 @@ header p {
     opacity: 0.9;
 }
 
-/* Main Container */
+/* Main */
 main {
     max-width: 1200px;
     margin: 2rem auto;
     padding: 0 1rem;
 }
 
-/* Recipe Container */
+/* Controls */
+.controls {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.filter-group,
+.sort-group {
+    margin-bottom: 1.5rem;
+}
+
+.controls h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.filter-btn,
+.sort-btn {
+    padding: 0.6rem 1.2rem;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.sort-btn:hover {
+    background: #f0f2ff;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active,
+.sort-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+/* Recipe Grid */
 #recipe-container {
     display: flex;
     flex-wrap: wrap;
@@ -64,7 +112,6 @@ main {
 .recipe-card h3 {
     color: #667eea;
     font-size: 1.5rem;
-    margin-bottom: 0.5rem;
 }
 
 .recipe-meta {
@@ -72,12 +119,6 @@ main {
     gap: 1rem;
     margin: 0.75rem 0;
     font-size: 0.9rem;
-    color: #666;
-}
-
-.recipe-card p {
-    color: #555;
-    line-height: 1.5;
 }
 
 /* Difficulty Badges */
@@ -89,16 +130,23 @@ main {
 }
 
 .difficulty.easy {
-    background-color: #d4edda;
+    background: #d4edda;
     color: #155724;
 }
 
 .difficulty.medium {
-    background-color: #fff3cd;
+    background: #fff3cd;
     color: #856404;
 }
 
 .difficulty.hard {
-    background-color: #f8d7da;
+    background: #f8d7da;
     color: #721c24;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .button-group {
+        flex-direction: column;
+    }
 }
